@@ -1,12 +1,12 @@
 # WILDHOLLOW — Survive the Hollow
 
-[![WILDHOLLOW on make.fun](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/competitions/best-survival-game-20261130-2200)
-[![WILDHOLLOW rank](https://make.fun/badge/best-survival-game-20261130-2200/dickiyudi/makefun-survival-game-v2/rank.svg)](https://make.fun/competitions/best-survival-game-20261130-2200)
-[![WILDHOLLOW reward](https://make.fun/badge/best-survival-game-20261130-2200/dickiyudi/makefun-survival-game-v2/reward.svg)](https://make.fun/competitions/best-survival-game-20261130-2200)
+[![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/dickiyudi/makefun-survival-game/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/dickiyudi/makefun-survival-game/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
 
-A top-down 2D survival game that runs offline in a desktop browser from its own
-files. You wake in a pine hollow with nothing. Gather, craft, build — and live
-through the night, when the wolves come out.
+A top-down 2D survival game that runs offline in a desktop browser. You wake up
+alone in a pine hollow with nothing in your hands. Gather resources, craft tools,
+build shelter — and live through the night, when the wolves come out.
 
 ## Play
 
@@ -19,77 +19,78 @@ node serve.ts
 
 ## How to survive
 
-- **Gather** — press **E** near a tree (wood), rock (stone), berry bush (berries)
-  or tall grass (fiber). Drink from the pond with **E**.
-- **Craft** — press **C**, then **1–4**: Campfire (light, warmth, cooking),
-  Torch (carried light — wolves keep their distance), Stone Axe (chop and fight),
-  Shelter (sleep through the night and heal).
-- **Hunt & cook** — rabbits flee, wolves hunt. Kill one with your axe (**Space**
-  or click, aim with the mouse), then cook its meat at a campfire with **V**.
-- **Eat & drink** — hotbar **3** eats berries, **4** eats cooked meat. Hunger or
-  thirst at zero drains your health.
-- **Sleep** — press **E** beside your shelter at night to sleep till dawn.
+- **Gather** — walk up to a tree (wood), a rock (stone), a berry bush (berries)
+  or tall grass (fiber) and interact. Drink from the pond when you are thirsty.
+- **Craft** — open the crafting menu and build a Campfire (light, warmth, and a
+  place to cook), a Torch (carried light — wolves keep their distance), a Stone
+  Axe (chop and fight), and a Shelter (sleep through the night and heal).
+- **Hunt & cook** — hunt animals with your axe, then cook the meat at a
+  campfire so it restores more hunger.
+- **Eat & drink** — keep your hunger and thirst above zero. If either reaches
+  zero, your health starts to drain.
+- **Sleep** — rest in your shelter at night to pass the dark hours and recover.
 
 ## The rhythm
 
-Each day lasts 150 seconds: dawn, day, dusk, then night. A stray wolf prowls the
-hollow every afternoon; at nightfall a pack comes for you. Firelight keeps them
-out — build a campfire before dark, or carry a torch. Rain sometimes falls and
-slows your thirst. Resting by a fire or in a shelter heals you. How many days can
-you last? Your score is days survived, things crafted, and wolves slain.
+Days turn into nights. During the day you gather and build; at nightfall the
+wolves come for you. Firelight keeps them away — build a campfire before dark,
+or carry a torch. Your score is the number of days you survive. How many days
+can you last?
+
+The game has a title screen, a game-over screen, and restart — every run is a
+fresh hollow to survive.
+
+## Tips
+
+- Build your first campfire before the first night falls — darkness without
+  fire is when the wolves are at their boldest.
+- A torch in hand keeps wolves at a distance while you keep gathering.
+- Cook meat instead of eating it raw: cooked food restores far more hunger.
+- Drink from the pond before you get thirsty, and keep berries in your hotbar
+  for emergencies.
+
+## HUD
+
+- **Health** — your life. Reaching zero ends the run.
+- **Hunger** — falls over time; eat berries or cooked meat.
+- **Thirst** — falls over time; drink from the pond.
+- **Days survived** — your score, shown on the HUD and the game-over screen.
+
+## Sound
+
+All sound is synthesised live with WebAudio — no audio files. Gathering, crafting,
+wolves, fire, and the night all have their own sounds.
 
 ## Controls
 
 | Key | Action |
 | --- | --- |
-| WASD / arrows | Move |
+| WASD | Move |
 | Mouse | Aim |
-| Space / click / 1 | Swing the axe |
-| E (hold) | Gather · E (press) drink / sleep |
-| 2 | Light or douse the torch |
-| 3 / 4 | Eat berries / eat cooked meat |
-| C | Crafting menu (1–4 pick a recipe) |
-| V | Cook raw meat at a campfire |
-| P / Esc | Pause · M mute |
-
-## Screenshots
-
-Four real renders of the game's own code, taken at 1280×720:
-
-1. `1-play.jpg` — day one: campfire built, a stray wolf prowling, full HUD.
-2. `2-night.jpg` — night: torch and campfire light against the wolf pack.
-3. `3-title.jpg` — the title screen over the living hollow.
-4. `4-end.jpg` — game over: the hollow keeps you.
+| Space | Swing the axe |
+| E | Gather / drink / sleep |
+| 1–4 | Hotbar: use items |
+| C | Crafting menu |
+| V | Cook meat at a campfire |
+| P | Pause |
 
 ## Structure
 
 ```
 game/
-  index.html        the page
-  src/
-    config.js       every tuning number and colour
-    random.js       the seeded generator (deterministic worlds)
-    world.js        the simulation: gathering, crafting, day/night, wolves
-    input.js        keyboard and mouse
-    render.js       canvas drawing, light, weather, HUD
-    audio.js        synthesised WebAudio sounds (no audio files)
-    shots.js        the screenshot scenes and their autopilot
-    main.js         boot, the fixed-step loop, screens
+  index.html        the game page
+  src/              game code (world, rendering, input, audio, screenshots)
+main.ts             copies the game to the output folder for the bounty runner
+serve.ts            local dev server
+vendor/
+  makefun-game.ts   the make.fun game kit
+screenshots/        four renders of the game at 1280x720
+tools/              screenshot tooling and prompts
 ```
-
-`?seed=N` fixes the world; `?shot=play|night|title|end&seed=N` stages a
-screenshot scene deterministically. The game is fully deterministic for a fixed
-seed and fixed inputs: the same seed always plays the same game.
 
 ## Entry
 
 Built for the make.fun bounty **Make the best survival game**
-(`best-survival-game-20261130-2200`). `main.ts` copies `game/` and
-`screenshots/` to `/output` and writes `/output/dossier.json` with the kit's
-`vendor/makefun-game.ts`:
-
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+(`best-survival-game-20261130-2200`).
 
 MIT licensed — see [LICENSE](LICENSE).
